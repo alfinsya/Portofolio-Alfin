@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/shell.css";
+@import "../styles/hero.css";
+@import "../styles/sections.css";
+@import "../styles/demos.css";
+@import "../styles/case-study.css";
+@import "../styles/projects.css";
+@import "../styles/refinements.css";
+@import "../styles/project-rail.css";
+
+@theme inline {
+  --font-sans: "Space Grotesk Variable", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+  .preview-cursor {
+    display: none;
+  }
+}
