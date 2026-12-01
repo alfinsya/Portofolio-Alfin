@@ -43,6 +43,7 @@ export type Project = {
   featured: boolean;
   visualLabel: string;
   screenshot: string | null;
+  screenshots?: string[];
   screenshotAlt: string;
   liveUrl: string | null;
   repositoryUrl: string | null;

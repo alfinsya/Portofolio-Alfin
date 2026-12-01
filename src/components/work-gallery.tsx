@@ -91,12 +91,13 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
                   <ArrowUpRight size={24} strokeWidth={1.2} />
                 </TransitionLink>
               </div>
-              <div className="project-info">
+              <div className="project-meta">
                 <span className="project-number mono">/{project.number}</span>
-                <div className="project-title-block">
                   <span className="project-category mono">
                     {project.category}
                   </span>
+              </div>
+                <div className="project-heading">
                   <h3>
                     <TransitionLink
                       href={`/work/${project.id}`}
@@ -105,9 +106,6 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
                       {project.shortTitle}
                     </TransitionLink>
                   </h3>
-                  <p>{project.summary}</p>
-                  <span className="project-status mono">{project.status}</span>
-                </div>
                 <TransitionLink
                   href={`/work/${project.id}`}
                   className="case-link"
@@ -116,6 +114,8 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
                   <ArrowRight size={22} />
                 </TransitionLink>
               </div>
+              <p className="project-summary">{project.summary}</p>
+              <span className="project-status mono">{project.status}</span>
               <ul className="project-tools mono">
                 {project.tools.map((tool) => (
                   <li key={tool}>{tool}</li>
@@ -146,10 +146,8 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
                 key={project.id}
               >
                 <span className="mono">/{project.number}</span>
-                <div>
-                  <h4>{project.shortTitle}</h4>
-                  <p>{project.summary}</p>
-                </div>
+                <h4>{project.shortTitle}</h4>
+                <p>{project.summary}</p>
                 <span className="supporting-status mono">{project.status}</span>
                 <ArrowUpRight size={22} strokeWidth={1.2} />
               </TransitionLink>

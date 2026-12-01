@@ -8,6 +8,7 @@ import { WebDemo } from "./web-demo";
 import { MonaDemo } from "./mona-demo";
 import { WorkflowDemo } from "./workflow-demo";
 import { SentimentDemo } from "./sentiment-demo";
+import { useState } from "react";
 
 export function ProjectVisual({
   project,
@@ -16,7 +17,10 @@ export function ProjectVisual({
   project: Project;
   priority?: boolean;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const [imageIndex, setImageIndex] = useState(0);
+  const images =
+    project.screenshots ?? (project.screenshot ? [project.screenshot] : []);
   const { ref, visible } = useInView<HTMLDivElement>();
   return (
     <div
@@ -25,15 +29,24 @@ export function ProjectVisual({
       data-visible={visible}
     >
       {project.screenshot ? (
-        <Image
-          src={project.screenshot}
-          alt={project.screenshotAlt}
-          fill
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : undefined}
-          sizes="(max-width:760px) 100vw,70vw"
-          className="project-screenshot"
-        />
+        <>
+          <Image
+            src={images[imageIndex] ?? project.screenshot}
+            alt={project.screenshotAlt}
+            fill
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
+            sizes="(max-width:760px) 100vw,70vw"
+            className="project-screenshot"
+          />
+          {images.length > 1 && (
+            <div className="project-image-controls">
+              <button type="button" aria-label={language === "id" ? "Gambar sebelumnya" : "Previous image"} disabled={imageIndex === 0} onClick={() => setImageIndex((index) => index - 1)}>‹</button>
+              <span aria-live="polite">{imageIndex + 1} / {images.length}</span>
+              <button type="button" aria-label={language === "id" ? "Gambar berikutnya" : "Next image"} disabled={imageIndex === images.length - 1} onClick={() => setImageIndex((index) => index + 1)}>›</button>
+            </div>
+          )}
+        </>
       ) : (
         <>
           <div className="visual-eyebrow mono">
