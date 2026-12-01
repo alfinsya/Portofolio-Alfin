@@ -6,6 +6,8 @@ const indonesian: Record<string, string> = {
   "Swipe or scroll sideways": "Geser ke samping untuk melihat proyek lainnya",
   "Previous projects": "Proyek sebelumnya",
   "Next projects": "Proyek berikutnya",
+  "Previous items": "Sebelumnya",
+  "Next items": "Berikutnya",
   "Featured projects": "Proyek utama",
   "Supporting projects": "Proyek pendukung",
   Work: "Karya",
@@ -46,6 +48,8 @@ const indonesian: Record<string, string> = {
   "CODE. DATA. SYSTEMS.": "KODE. DATA. SISTEM.",
   "Choose a field to explore its tools and approach.":
     "Pilih bidang untuk melihat toolkit dan pendekatan yang saya gunakan.",
+  "Swipe to explore toolkits": "Geser untuk melihat toolkit lainnya",
+  "Swipe to explore credentials": "Geser untuk melihat sertifikat lainnya",
   "View toolkit": "Lihat toolkit",
   "Hide toolkit": "Tutup toolkit",
   tools: "alat",

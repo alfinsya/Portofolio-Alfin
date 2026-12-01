@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { getCredentials } from "@/data/localized-content";
 import { useLanguage } from "./language-provider";
 import { ArrowUpRight } from "lucide-react";
+import { MobileRailControls } from "./mobile-rail-controls";
 import {
   credentialCategories,
   type CredentialCategory,
@@ -15,9 +16,30 @@ export function Credentials() {
   const credentials = getCredentials(language);
   const [active, setActive] = useState<CredentialCategory>("Certifications");
   const tabs = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
   const entries = credentials.filter(
     (credential) => credential.category === active,
   );
+  useEffect(() => {
+    const element = grid.current;
+    if (!element || !matchMedia("(max-width: 760px) and (prefers-reduced-motion: no-preference)").matches) return;
+    const cards = element.querySelectorAll<HTMLElement>(".credential-card");
+    const observer = new IntersectionObserver((observations) => {
+      observations.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add("mobile-card-visible");
+        observer.unobserve(target);
+      });
+    }, { root: element, threshold: 0.2 });
+    cards.forEach((card) => {
+      card.classList.add("mobile-card-reveal");
+      observer.observe(card);
+    });
+    return () => {
+      observer.disconnect();
+      cards.forEach((card) => card.classList.remove("mobile-card-reveal", "mobile-card-visible"));
+    };
+  }, [active, language]);
   function handleKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next = index;
     if (event.key === "ArrowRight")
@@ -71,7 +93,8 @@ export function Credentials() {
         aria-labelledby={`tab-${active}`}
         tabIndex={0}
       >
-        <div className="credential-grid">
+        <MobileRailControls key={active} targetId="credential-rail" label="Recognition categories" hint="Swipe to explore credentials" />
+        <div id="credential-rail" className="credential-grid" key={active} ref={grid} role="region" aria-label={t("Recognition categories")} tabIndex={0}>
           {entries.map((entry) => (
             <article key={entry.title} className="credential-card">
               {entry.image && (

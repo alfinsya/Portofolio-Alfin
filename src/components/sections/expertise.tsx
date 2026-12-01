@@ -12,6 +12,7 @@ import {
 import { getExpertise } from "@/data/localized-content";
 import { TiltSurface } from "@/components/motion/surfaces";
 import { SectionHeading } from "./section-heading";
+import { MobileRailControls } from "@/components/mobile-rail-controls";
 
 const icons = {
   code: Code2,
@@ -42,7 +43,8 @@ export function Expertise({ language = "en" }: { language?: Language }) {
       <p className="toolkit-hint">
         {t("Choose a field to explore its tools and approach.")}
       </p>
-      <div className="expertise-bento">
+      <MobileRailControls targetId="expertise-rail" label="EXPERTISE & TOOLKIT" hint="Swipe to explore toolkits" />
+      <div id="expertise-rail" className="expertise-bento" role="region" aria-label={t("EXPERTISE & TOOLKIT")} tabIndex={0}>
         {expertise.map((category, index) => {
           const Icon = icons[category.icon];
           return (

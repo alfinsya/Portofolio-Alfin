@@ -22,7 +22,7 @@ export const profile = {
   email: "alfinsyawalan086@gmail.com",
   social: {
     linkedin: "https://www.linkedin.com/in/alfin-syawalan-9966a2294/",
-    github: null as string | null,
+    github: "https://github.com/alfinsya",
   },
   siteUrl: null as string | null,
 };

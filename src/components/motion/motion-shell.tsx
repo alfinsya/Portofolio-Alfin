@@ -92,6 +92,7 @@ export function MotionShell({ children }: { children: ReactNode }) {
               },
             );
           });
+        media.add("(min-width: 761px)", () => {
         gsap.utils
           .toArray<HTMLElement>(".expertise-card")
           .forEach((element, index) => {
@@ -111,6 +112,22 @@ export function MotionShell({ children }: { children: ReactNode }) {
               },
             );
           });
+        });
+        media.add("(max-width: 760px)", () => {
+          const rail = container.current?.querySelector(".expertise-bento");
+          if (!rail) return;
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              gsap.fromTo(entry.target, { y: 24, opacity: 0 }, {
+                y: 0, opacity: 1, duration: 0.6, ease: "power3.out", clearProps: "all",
+              });
+              observer.unobserve(entry.target);
+            });
+          }, { root: rail, threshold: 0.2 });
+          rail.querySelectorAll(".expertise-card").forEach((card) => observer.observe(card));
+          return () => observer.disconnect();
+        });
         gsap.utils
           .toArray<SVGPathElement>("[data-chart-line]")
           .forEach((line) => {

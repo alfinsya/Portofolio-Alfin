@@ -79,6 +79,7 @@
   grid-template-columns: repeat(12, 1fr);
   gap: 22px;
 }
+.toolkit-swipe-hint { display: none; }
 .expertise-card {
   grid-column: span 6;
   min-width: 0;

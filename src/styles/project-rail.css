@@ -80,7 +80,62 @@
 .supporting-projects-rail h4, .supporting-projects-rail p, .supporting-projects-rail .supporting-status { grid-column: 1 / -1; }
 .supporting-projects-rail h4 { margin-top: 14px; }
 .supporting-projects-rail .supporting-status { align-self: end; margin-top: 22px; }
+.mobile-rail-toolbar { display: none; }
 @media (max-width: 760px) {
   .project-rail-toolbar p { font-size: 9px; }
+  .project-rail-buttons button:last-child:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
   .supporting-projects-rail > .supporting-project { padding: 22px 18px; }
+  .mobile-rail-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 24px 0 16px; }
+  .mobile-rail-toolbar p { color: var(--quiet); font-size: 10px; }
+  .expertise-bento {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--line-soft);
+    padding-bottom: 18px;
+  }
+  .expertise-bento > .expertise-card {
+    grid-column: auto;
+    grid-row: 1;
+    scroll-snap-align: start;
+  }
+  .credential-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--line-soft);
+    margin-top: 12px;
+    padding-bottom: 18px;
+  }
+  .credential-grid > .credential-card {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .credential-card:active, .skill-detail summary:active {
+    border-color: var(--accent);
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .project-rail-buttons button:last-child:not(:disabled) { animation: navigation-glow 2.8s ease-in-out infinite; }
+  .credential-card.mobile-card-reveal { opacity: 0; transform: translateY(16px); transition: opacity .45s ease, transform .45s ease; }
+  .credential-card.mobile-card-visible { opacity: 1; transform: none; }
+}
+@keyframes navigation-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 transparent; }
+  50% { opacity: .58; box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent); }
 }
