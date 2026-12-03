@@ -238,12 +238,27 @@ a.case-external-link:hover {
 .case-art .project-visual {
   aspect-ratio: auto;
   padding: 30px;
+  height: 560px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--demo-line) transparent;
 }
 .case-art .visual-demo {
   max-width: 850px;
   margin-inline: auto;
   padding-block: 45px 20px;
 }
+.case-art .visual-web .visual-demo,
+.case-art .visual-mona .visual-demo {
+  max-width: 450px;
+  padding-block: 25px 0;
+}
+.case-art .visual-web .dashboard-top { padding-block: 10px; }
+.case-art .visual-web .dashboard-content { padding-block: 14px 12px; }
+.case-art .visual-web .activity-plot { min-height: 0; }
+.case-art .visual-web .activity-plot > svg { max-height: 110px; }
+.case-art .visual-mona .demo-explanation { min-height: 0; }
 .case-art .visual-disclaimer {
   font-size: 8px;
   position: static;
@@ -289,6 +304,7 @@ a.case-external-link:hover {
   }
   .case-art .project-visual {
     padding: 23px;
+    height: 514px;
   }
   .case-art .visual-demo {
     padding-block: 30px 0;

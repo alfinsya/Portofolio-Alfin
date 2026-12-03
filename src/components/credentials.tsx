@@ -93,8 +93,8 @@ export function Credentials() {
         aria-labelledby={`tab-${active}`}
         tabIndex={0}
       >
-        <MobileRailControls key={active} targetId="credential-rail" label="Recognition categories" hint="Swipe to explore credentials" />
-        <div id="credential-rail" className="credential-grid" key={active} ref={grid} role="region" aria-label={t("Recognition categories")} tabIndex={0}>
+        <MobileRailControls key={`controls-${active}`} targetId="credential-rail" label="Recognition categories" hint="Swipe to explore credentials" />
+        <div id="credential-rail" className="credential-grid" key={`grid-${active}`} ref={grid} role="region" aria-label={t("Recognition categories")} tabIndex={0}>
           {entries.map((entry) => (
             <article key={entry.title} className="credential-card">
               {entry.image && (

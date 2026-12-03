@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "./language-provider";
+import { useAutoRail } from "@/hooks/use-auto-rail";
 
 export function MobileRailControls({ targetId, label, hint }: { targetId: string; label: string; hint: string }) {
   const { t } = useLanguage();
+  useAutoRail(targetId, targetId === "expertise-rail" ? "expertise" : "credential-panel");
   const [edges, setEdges] = useState({ start: true, end: true });
 
   useEffect(() => {

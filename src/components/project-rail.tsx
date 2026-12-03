@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "./language-provider";
+import { useAutoRail } from "@/hooks/use-auto-rail";
 
 export function ProjectRail({
   children,
@@ -15,6 +16,9 @@ export function ProjectRail({
 }) {
   const { t } = useLanguage();
   const rail = useRef<HTMLDivElement>(null);
+  const railId = useId();
+  const scopeId = `${railId}-group`;
+  useAutoRail(railId, scopeId);
   const [position, setPosition] = useState({ index: 0, visible: 1, total: 0, end: true });
   useEffect(() => {
     const element = rail.current;
@@ -67,7 +71,7 @@ export function ProjectRail({
   }
 
   return (
-    <div className="project-rail-group">
+    <div id={scopeId} className="project-rail-group">
       <div className="project-rail-toolbar">
         <p className="mono">{t("Swipe or scroll sideways")} <span aria-hidden="true"> / {position.total ? position.index + 1 : 0}–{Math.min(position.index + position.visible, position.total)} / {position.total}</span></p>
         <div className="project-rail-buttons">
@@ -91,6 +95,7 @@ export function ProjectRail({
       </div>
       <div
         ref={rail}
+        id={railId}
         className={`project-rail ${className}`}
         role="region"
         aria-label={t(label)}
